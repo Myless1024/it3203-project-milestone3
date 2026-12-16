@@ -1,0 +1,574 @@
+/* ============================================================================
+   style.css - Unified Responsive Stylesheet for IT 3203 Final Project
+   Author: Myles Fears | Kennesaw State University
+   Topic: Hypertext Transfer Protocol (HTTP) Research Hub
+   Responsive Strategy:
+     - Fluid relative units (rem, %, vw) and box-sizing: border-box across all pages
+     - Media queries targeting at least two distinct breakpoints:
+         1) Tablet / Small Laptop: max-width: 768px
+         2) Mobile Smartphone:     max-width: 480px
+     - Dedicated mobile-friendly rules for:
+         a) Overall page layout (.container, header, footer)
+         b) Site navigation menu (nav ul, touch-friendly >=44px tap targets)
+         c) Images & data tables (.diagram-container, svg, .table-wrapper, table)
+         d) Quiz form & controls (.timer-bar, .question-card, inputs, .btn-group)
+   ============================================================================ */
+
+/* Global Box-Sizing & Base Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    line-height: 1.65;
+    overflow-x: hidden; /* Prevents accidental horizontal page overflow on mobile */
+}
+
+/* ============================================================================
+   1. HEADER & SITE MENU (Desktop Default - Flexbox Layout)
+   ============================================================================ */
+header {
+    background-color: #1a252f;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 4px solid #3498db;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.2px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav ul li a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 5px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus,
+nav ul li a.active {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+/* Inline Content Links */
+main a {
+    color: #1f6fa5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main a:hover,
+main a:focus {
+    text-decoration: underline;
+    color: #154360;
+}
+
+/* ============================================================================
+   2. OVERALL PAGE LAYOUT (CSS Grid Container & Content Cards)
+   ============================================================================ */
+.container {
+    display: grid;
+    /* minmax(0, 1fr) lets the column shrink below its content width, so a wide
+       table scrolls inside .table-wrapper instead of stretching the whole page */
+    grid-template-columns: minmax(0, 1fr);
+    width: 92%;
+    max-width: 1020px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 2rem 2.5rem;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.highlight-box {
+    background-color: #eaf2f8;
+    border-left: 5px solid #3498db;
+    padding: 1.2rem 1.4rem;
+    margin: 1.25rem 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* Typography & Section Headings */
+h2,
+h3 {
+    color: #1a252f;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.4rem;
+    margin-top: 1.6rem;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+ul li,
+ol li {
+    margin-bottom: 0.55rem;
+}
+
+code {
+    background-color: #eef2f6;
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.92em;
+    color: #c0392b;
+}
+
+/* ============================================================================
+   3. IMAGES, INLINE SVG DIAGRAMS & RESPONSIVE DATA TABLES
+   ============================================================================ */
+.diagram-container {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid #d5dbdb;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Fluid scaling for all raster images and inline SVG graphics */
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.diagram-caption {
+    font-size: 0.9rem;
+    color: #4a5568;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+}
+
+/* Horizontal scroll wrapper prevents wide tables from breaking mobile viewport */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.5rem 0;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+th,
+td {
+    border: 1px solid #bdc3c7;
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #2c3e50;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9f9;
+}
+
+/* ============================================================================
+   4. QUIZ FORM & INTERACTIVE CONTROLS
+   ============================================================================ */
+.timer-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 0.85rem 1.2rem;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.question-card {
+    background-color: #fdfefe;
+    border: 1px solid #d5dbdb;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s ease;
+}
+
+.question-card:hover {
+    border-color: #3498db;
+}
+
+.question-title {
+    font-weight: bold;
+    font-size: 1.05rem;
+    margin-bottom: 0.85rem;
+    color: #1a252f;
+}
+
+/* Accessible, touch-friendly option labels */
+.option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin: 0.45rem 0;
+    cursor: pointer;
+    padding: 0.55rem 0.65rem;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.option-label:hover {
+    background-color: #ebf5fb;
+    border-color: #aed6f1;
+}
+
+.option-label input[type="radio"],
+.option-label input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    accent-color: #2980b9;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 1rem;
+    margin-top: 0.35rem;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+}
+
+/* Quiz Submit & Reset Buttons */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 46px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.99);
+}
+
+.btn-submit {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.btn-submit:hover {
+    background-color: #219150;
+}
+
+.btn-reset {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+.btn-reset:hover {
+    background-color: #c0392b;
+}
+
+/* Quiz Results Summary & Per-Question Feedback */
+#results-summary {
+    display: none;
+    padding: 1.4rem;
+    border-radius: 8px;
+    margin-bottom: 1.75rem;
+    border: 2px solid transparent;
+}
+
+.pass-banner {
+    background-color: #d4efdf;
+    border-color: #27ae60 !important;
+    color: #145a32;
+}
+
+.fail-banner {
+    background-color: #fadbd8;
+    border-color: #e74c3c !important;
+    color: #78281f;
+}
+
+.feedback-box {
+    margin-top: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    font-weight: 600;
+    display: none;
+}
+
+.feedback-correct {
+    background-color: #d4efdf;
+    color: #145a32;
+    border-left: 4px solid #27ae60;
+}
+
+.feedback-incorrect {
+    background-color: #fadbd8;
+    color: #78281f;
+    border-left: 4px solid #e74c3c;
+}
+
+/* ============================================================================
+   5. FOOTER STYLING
+   ============================================================================ */
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background-color: #1a252f;
+    color: #ffffff;
+    margin-top: 3rem;
+    font-size: 0.92rem;
+    border-top: 3px solid #3498db;
+}
+
+footer a {
+    color: #5dade2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================================
+   MEDIA QUERY 1: TABLET & SMALL LAPTOP VIEWPORTS (max-width: 768px)
+   Adapts navigation layout, container spacing, tables, and quiz controls
+   for mid-sized screens (iPad, portrait tablets, narrow browser windows).
+   ============================================================================ */
+@media screen and (max-width: 768px) {
+    /* Overall Layout & Header */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.25rem;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    /* Site Menu: Full-width multi-column pill grid for easy tablet tapping */
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0.45rem;
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: block;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.08);
+        padding: 0.55rem 0.6rem;
+        min-height: 42px;
+    }
+
+    /* Container Spacing */
+    .container {
+        width: 95%;
+        margin: 1.25rem auto;
+        padding: 1.4rem 1.35rem;
+    }
+
+    /* Tables & Diagrams */
+    th,
+    td {
+        padding: 0.6rem 0.7rem;
+        font-size: 0.94rem;
+    }
+
+    .diagram-container {
+        padding: 0.75rem;
+    }
+
+    /* Quiz Controls */
+    .question-card {
+        padding: 1rem 1.1rem;
+    }
+
+    input[type="text"] {
+        max-width: 100%;
+    }
+}
+
+/* ============================================================================
+   MEDIA QUERY 2: MOBILE SMARTPHONE VIEWPORTS (max-width: 480px)
+   Optimizes single-column readability, thumb-friendly 44px+ tap targets,
+   stacked quiz buttons, and compact table/card margins for smartphones.
+   ============================================================================ */
+@media screen and (max-width: 480px) {
+    /* Overall Page Layout */
+    header {
+        padding: 0.9rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.15rem;
+        line-height: 1.3;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0.75rem 0;
+        padding: 1.1rem 1rem;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.08rem;
+    }
+
+    /* Site Menu: 2-column compact touch grid with >= 44px tap target height */
+    nav ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.4rem;
+    }
+
+    nav ul li a {
+        font-size: 0.88rem;
+        padding: 0.65rem 0.4rem;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Images & Tables */
+    .diagram-container {
+        padding: 0.5rem;
+        margin: 1rem 0;
+    }
+
+    th,
+    td {
+        padding: 0.5rem 0.55rem;
+        font-size: 0.86rem;
+    }
+
+    /* Quiz Form & Controls: Full-width stacked controls & larger touch inputs */
+    .timer-bar {
+        top: 0;
+        border-radius: 0;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    .question-card {
+        padding: 0.95rem 0.85rem;
+    }
+
+    .question-title {
+        font-size: 0.98rem;
+    }
+
+    .option-label {
+        padding: 0.65rem 0.55rem;
+        min-height: 44px;
+        font-size: 0.94rem;
+    }
+
+    /* 16px font prevents iOS Safari automatic zoom when focusing text inputs */
+    input[type="text"] {
+        font-size: 16px;
+        padding: 0.75rem;
+    }
+
+    /* Stack Submit and Reset buttons vertically at 100% width on phones */
+    .btn-group {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+    footer {
+        margin-top: 1.5rem;
+        padding: 1.2rem 0.85rem;
+        font-size: 0.85rem;
+    }
+}

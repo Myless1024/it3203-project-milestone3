@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Self-Assessment Quiz - IT 3203</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- External JavaScript file loaded with defer so DOM elements exist before execution -->
+    <script src="quiz.js" defer></script>
+</head>
+<body>
+    <!-- Global Responsive Header & Flexbox/Grid Navigation Menu -->
+    <header>
+        <h1>HTTP Research Hub | Myles Fears</h1>
+        <nav aria-label="Primary Site Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="topic1.html">Evolution (1.1/2)</a></li>
+                <li><a href="topic2.html">Modern (HTTP/3)</a></li>
+                <li><a href="concepts.html">Key Concepts</a></li>
+                <li><a href="quiz.html" class="active">Self-Assessment Quiz</a></li>
+                <li><a href="references.html">References</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>HTTP Protocol Self-Assessment Quiz</h2>
+        <p>Test your understanding of HTTP/1.1, HTTP/2, HTTP/3, and core web protocol concepts. You have <strong>10 minutes</strong> to complete all 10 questions. Passing score is <strong>70% (7/10)</strong>.</p>
+
+        <!-- Sticky Countdown Timer Banner -->
+        <div class="timer-bar" id="timer-banner">
+            <span>Questions: 10 Total</span>
+            <span id="timer-display">Time Remaining: 10:00</span>
+        </div>
+
+        <!-- Overall Results Summary Box (Hidden until submission) -->
+        <div id="results-summary" role="region" aria-live="polite">
+            <h3 id="overall-status" style="border:none; margin-top:0;"></h3>
+            <p id="total-score-text"></p>
+            <p id="time-spent-text"></p>
+        </div>
+
+        <!-- Interactive Quiz Form -->
+        <form id="http-quiz-form">
+            <!-- Q1: Fill-in-the-blank -->
+            <div class="question-card" id="card-q1">
+                <div class="question-title"><label for="q1">1. (Fill-in-the-blank) What does the acronym HTTP stand for?</label></div>
+                <input type="text" id="q1" name="q1" placeholder="Type full protocol name..." autocomplete="off">
+                <div class="feedback-box" id="fb-q1"></div>
+            </div>
+
+            <!-- Q2: Fill-in-the-blank -->
+            <div class="question-card" id="card-q2">
+                <div class="question-title"><label for="q2">2. (Fill-in-the-blank) HTTP/3 replaces TCP at the transport layer with which UDP-based protocol?</label></div>
+                <input type="text" id="q2" name="q2" placeholder="Enter protocol acronym (e.g., QUIC)..." autocomplete="off">
+                <div class="feedback-box" id="fb-q2"></div>
+            </div>
+
+            <!-- Q3: Single Choice (Radio) -->
+            <div class="question-card" id="card-q3">
+                <div class="question-title">3. (Multiple Choice) Which HTTP status code indicates that a requested resource was not found on the server?</div>
+                <label class="option-label"><input type="radio" name="q3" value="200"> <span>200 OK</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="301"> <span>301 Moved Permanently</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="404"> <span>404 Not Found</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="503"> <span>503 Service Unavailable</span></label>
+                <div class="feedback-box" id="fb-q3"></div>
+            </div>
+
+            <!-- Q4: Single Choice (Radio) -->
+            <div class="question-card" id="card-q4">
+                <div class="question-title">4. (Multiple Choice) Which compression algorithm was introduced in HTTP/2 to reduce header overhead?</div>
+                <label class="option-label"><input type="radio" name="q4" value="GZIP"> <span>GZIP</span></label>
+                <label class="option-label"><input type="radio" name="q4" value="HPACK"> <span>HPACK</span></label>
+                <label class="option-label"><input type="radio" name="q4" value="Brotli"> <span>Brotli</span></label>
+                <label class="option-label"><input type="radio" name="q4" value="QPACK"> <span>QPACK</span></label>
+                <div class="feedback-box" id="fb-q4"></div>
+            </div>
+
+            <!-- Q5: Single Choice (Radio) -->
+            <div class="question-card" id="card-q5">
+                <div class="question-title">5. (Multiple Choice) Which HTTP method is NOT idempotent (calling it repeatedly creates multiple resources)?</div>
+                <label class="option-label"><input type="radio" name="q5" value="GET"> <span>GET</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="PUT"> <span>PUT</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="DELETE"> <span>DELETE</span></label>
+                <label class="option-label"><input type="radio" name="q5" value="POST"> <span>POST</span></label>
+                <div class="feedback-box" id="fb-q5"></div>
+            </div>
+
+            <!-- Q6: Multi-Selection (Checkboxes) -->
+            <div class="question-card" id="card-q6">
+                <div class="question-title">6. (Multi-Selection - Select ALL that apply) Which of the following are key advantages of HTTP/3 and QUIC?</div>
+                <label class="option-label"><input type="checkbox" name="q6" value="migration"> <span>Connection migration across Wi-Fi and cellular networks</span></label>
+                <label class="option-label"><input type="checkbox" name="q6" value="hol"> <span>Elimination of TCP transport-layer Head-of-Line blocking</span></label>
+                <label class="option-label"><input type="checkbox" name="q6" value="plaintext"> <span>Unencrypted plain-text packet headers by default</span></label>
+                <label class="option-label"><input type="checkbox" name="q6" value="zerortt"> <span>Faster 1-RTT and 0-RTT connection handshakes</span></label>
+                <div class="feedback-box" id="fb-q6"></div>
+            </div>
+
+            <!-- Q7: Multi-Selection (Checkboxes) -->
+            <div class="question-card" id="card-q7">
+                <div class="question-title">7. (Multi-Selection - Select ALL that apply) Which features were introduced with HTTP/2?</div>
+                <label class="option-label"><input type="checkbox" name="q7" value="binary"> <span>Binary framing layer</span></label>
+                <label class="option-label"><input type="checkbox" name="q7" value="multiplexing"> <span>Request/response multiplexing over a single TCP connection</span></label>
+                <label class="option-label"><input type="checkbox" name="q7" value="udp"> <span>Switching transport layer from TCP to UDP</span></label>
+                <label class="option-label"><input type="checkbox" name="q7" value="prioritization"> <span>Stream prioritization</span></label>
+                <div class="feedback-box" id="fb-q7"></div>
+            </div>
+
+            <!-- Q8: Single Choice (Radio) -->
+            <div class="question-card" id="card-q8">
+                <div class="question-title">8. (Multiple Choice) How does QUIC maintain an active connection when a user's IP address changes?</div>
+                <label class="option-label"><input type="radio" name="q8" value="cookies"> <span>By storing browser cookies in local storage</span></label>
+                <label class="option-label"><input type="radio" name="q8" value="cid"> <span>By using a unique 64-bit Connection ID independent of IP/Port</span></label>
+                <label class="option-label"><input type="radio" name="q8" value="dns"> <span>By forcing a fresh DNS lookup every 5 seconds</span></label>
+                <label class="option-label"><input type="radio" name="q8" value="tcp"> <span>By keeping three backup TCP sockets open</span></label>
+                <div class="feedback-box" id="fb-q8"></div>
+            </div>
+
+            <!-- Q9: Single Choice (Radio) -->
+            <div class="question-card" id="card-q9">
+                <div class="question-title">9. (Multiple Choice) Which security mechanism controls whether a web page can make requests to a different domain?</div>
+                <label class="option-label"><input type="radio" name="q9" value="HPACK"> <span>HPACK</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="CORS"> <span>CORS (Cross-Origin Resource Sharing)</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="ETag"> <span>ETag Validation</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="KeepAlive"> <span>Keep-Alive</span></label>
+                <div class="feedback-box" id="fb-q9"></div>
+            </div>
+
+            <!-- Q10: Single Choice (Radio) -->
+            <div class="question-card" id="card-q10">
+                <div class="question-title">10. (Multiple Choice) Which security protocol version is integrated natively into QUIC and HTTP/3?</div>
+                <label class="option-label"><input type="radio" name="q10" value="SSL3"> <span>SSL 3.0</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="TLS11"> <span>TLS 1.1</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="TLS13"> <span>TLS 1.3</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="WEP"> <span>WEP</span></label>
+                <div class="feedback-box" id="fb-q10"></div>
+            </div>
+
+            <!-- Submit and Reset Action Buttons -->
+            <div class="btn-group">
+                <button type="submit" class="btn btn-submit" id="submit-btn">Submit Quiz</button>
+                <button type="button" class="btn btn-reset" id="reset-btn">Retake / Reset Quiz</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer>
+        <p>Note: This is a class project for IT 3203 by Myles Fears. Visit the <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">KSU IT 3203 Class Website</a>.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Concepts - IT 3203</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global Responsive Header & Flexbox/Grid Navigation Menu -->
+    <header>
+        <h1>HTTP Research Hub | Myles Fears</h1>
+        <nav aria-label="Primary Site Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="topic1.html">Evolution (1.1/2)</a></li>
+                <li><a href="topic2.html">Modern (HTTP/3)</a></li>
+                <li><a href="concepts.html" class="active">Key Concepts</a></li>
+                <li><a href="quiz.html">Self-Assessment Quiz</a></li>
+                <li><a href="references.html">References</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>Key Concepts in Web Protocols</h2>
+            <p>Understanding how browsers and mobile devices communicate with web servers requires mastering these eight foundational HTTP concepts:</p>
+            
+            <ol>
+                <li><strong>HTTP Request &amp; Response Cycle:</strong> Every interaction begins with a client request (method, URI, headers, optional body) and concludes with a server response (status line, headers, message body).</li>
+                <li><strong>HTTP Methods (Verbs):</strong> Standardized actions indicating desired operations—<code>GET</code> (retrieve), <code>POST</code> (submit/create), <code>PUT</code> (replace), <code>PATCH</code> (partial update), and <code>DELETE</code> (remove).</li>
+                <li><strong>HTTP Status Codes:</strong> Three-digit numeric codes grouped into five classes: <code>1xx</code> (Informational), <code>2xx</code> (Success, e.g., 200 OK), <code>3xx</code> (Redirection, e.g., 301), <code>4xx</code> (Client Error, e.g., 404 Not Found), and <code>5xx</code> (Server Error, e.g., 500).</li>
+                <li><strong>HTTP Headers:</strong> Case-insensitive key-value metadata pairs controlling content negotiation (<code>Accept</code>), caching (<code>Cache-Control</code>), and authorization (<code>Authorization</code>).</li>
+                <li><strong>Idempotency:</strong> A property where making multiple identical requests has the exact same effect on server state as making a single request (<code>GET</code>, <code>PUT</code>, and <code>DELETE</code> are idempotent; <code>POST</code> is not).</li>
+                <li><strong>Cookies &amp; Session Management:</strong> Small key-value tokens sent via <code>Set-Cookie</code> headers that enable stateful authentication and user tracking over stateless HTTP.</li>
+                <li><strong>HTTP Caching &amp; ETags:</strong> Performance mechanisms using <code>Cache-Control</code> directives and entity tags (<code>ETag</code>) so browsers reuse unchanged local assets instead of re-downloading them.</li>
+                <li><strong>CORS (Cross-Origin Resource Sharing):</strong> A browser security mechanism using <code>Access-Control-Allow-Origin</code> headers to control when scripts on one domain can access resources from another domain.</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer>
+        <p>Note: This is a class project for IT 3203 by Myles Fears. Visit the <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">KSU IT 3203 Class Website</a>.</p>
+    </footer>
+</body>
+</html>

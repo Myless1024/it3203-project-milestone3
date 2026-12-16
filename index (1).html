@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Responsive viewport meta tag required for mobile scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Research Project - Home | IT 3203</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global Responsive Header & Flexbox/Grid Navigation Menu -->
+    <header>
+        <h1>HTTP Research Hub | Myles Fears</h1>
+        <nav aria-label="Primary Site Navigation">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="topic1.html">Evolution (1.1/2)</a></li>
+                <li><a href="topic2.html">Modern (HTTP/3)</a></li>
+                <li><a href="concepts.html">Key Concepts</a></li>
+                <li><a href="quiz.html">Self-Assessment Quiz</a></li>
+                <li><a href="references.html">References</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Grid Container -->
+    <main class="container">
+        <section>
+            <h2>Understanding the Hypertext Transfer Protocol (HTTP)</h2>
+            <p>Welcome to my IT 3203 Web Development research website. This site explores the architecture, historical evolution, security enhancements, and transport-layer innovations of the Hypertext Transfer Protocol (HTTP)—the foundational application-layer communication protocol powering the World Wide Web.</p>
+            
+            <div class="highlight-box">
+                <h3>Abstract</h3>
+                <p>Since its inception by Tim Berners-Lee in 1989 as a simple stateless protocol for transferring plain-text hypermedia documents, HTTP has evolved dramatically. Through binary framing in HTTP/2 and UDP-based QUIC streams in HTTP/3, modern HTTP eliminates head-of-line blocking, integrates mandatory TLS 1.3 encryption, and supports seamless mobile connection migration across Wi-Fi and cellular networks.</p>
+            </div>
+        </section>
+
+        <section>
+            <h3>Key Terms Snapshot</h3>
+            <ul>
+                <li><strong>Client-Server Architecture:</strong> A distributed model where user agents (web browsers and mobile apps) initiate requests and origin servers or CDNs return resources.</li>
+                <li><strong>Statelessness:</strong> Each HTTP request is self-contained and independent; the server retains no session state between requests without external mechanisms such as cookies or bearer tokens.</li>
+                <li><strong>Multiplexing:</strong> Interleaving multiple independent request and response streams concurrently over a single network connection without blocking.</li>
+                <li><strong>Head-of-Line (HoL) Blocking:</strong> A performance bottleneck where a single delayed or lost packet holds up all subsequent packets waiting in the same queue.</li>
+                <li><strong>QUIC:</strong> A modern multiplexed, encrypted transport protocol built over UDP that replaces TCP in HTTP/3.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Site Navigation &amp; Research Overview</h3>
+            <!-- Responsive table wrapper prevents horizontal viewport overflow on smartphones -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Page Name</th>
+                            <th>Research Focus &amp; Interactive Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="topic1.html">Evolution (HTTP/1.1 &amp; HTTP/2)</a></td>
+                            <td>Examines persistent connections, pipelining limits, binary framing, HPACK compression, and stream prioritization.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="topic2.html">Modern HTTP/3 &amp; QUIC</a></td>
+                            <td>Details transport-layer shifts from TCP to UDP, 1-RTT/0-RTT handshakes, TLS 1.3, and mobile connection migration.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="concepts.html">Key Concepts</a></td>
+                            <td>Defines 8 core web protocol concepts including methods, status codes, idempotency, caching, and CORS.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="quiz.html">Self-Assessment Quiz</a></td>
+                            <td>Interactive 10-question timed quiz powered by external JavaScript (<code>quiz.js</code>) with instant scoring.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="references.html">References &amp; Resources</a></td>
+                            <td>Lists official IETF RFC standards, MDN Web Docs, and web performance engineering guides.</td>
+                        </tr>
+                        <tr>
+                            <td><a href="about.html">About the Author</a></td>
+                            <td>Author background, KSU IT profile, and responsive web engineering overview.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer>
+        <p>Note: This is a class project for IT 3203 by Myles Fears. Visit the <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">KSU IT 3203 Class Website</a>.</p>
+    </footer>
+</body>
+</html>

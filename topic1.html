@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Evolution (1.1 &amp; 2) - IT 3203</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Global Responsive Header & Flexbox/Grid Navigation Menu -->
+    <header>
+        <h1>HTTP Research Hub | Myles Fears</h1>
+        <nav aria-label="Primary Site Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="topic1.html" class="active">Evolution (1.1/2)</a></li>
+                <li><a href="topic2.html">Modern (HTTP/3)</a></li>
+                <li><a href="concepts.html">Key Concepts</a></li>
+                <li><a href="quiz.html">Self-Assessment Quiz</a></li>
+                <li><a href="references.html">References</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>Subtopic 1: Evolution from HTTP/1.1 to HTTP/2</h2>
+            <p>Standardized in 1997 (RFC 2068) and refined in RFC 2616, <strong>HTTP/1.1</strong> introduced persistent connections (<code>Connection: keep-alive</code>), host headers for virtual hosting, and chunked transfer encoding. However, because HTTP/1.1 processes text-based requests sequentially per TCP socket, browsers had to open up to six parallel TCP connections per domain—creating high handshake overhead, congestion contention, and application-layer Head-of-Line (HoL) blocking.</p>
+            
+            <p>Published in 2015 (RFC 7540) and updated in RFC 9113 based on Google's SPDY protocol, <strong>HTTP/2</strong> transitioned the wire format from plain text to a binary framing layer, enabling true request/response multiplexing over a single TCP connection.</p>
+
+            <!-- Responsive Inline SVG Diagram comparing HTTP/1.1 and HTTP/2 -->
+            <div class="diagram-container">
+                <svg viewBox="0 0 700 190" role="img" aria-label="Comparison diagram between HTTP/1.1 sequential connections and HTTP/2 multiplexed single connection">
+                    <rect x="10" y="10" width="320" height="170" rx="8" fill="#ffffff" stroke="#bdc3c7" stroke-width="2"/>
+                    <text x="170" y="35" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50" text-anchor="middle">HTTP/1.1 (Sequential / Multi-TCP)</text>
+                    <rect x="30" y="55" width="280" height="26" rx="4" fill="#e74c3c"/>
+                    <text x="170" y="73" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">TCP 1: index.html (Blocks next file)</text>
+                    <rect x="30" y="92" width="280" height="26" rx="4" fill="#e67e22"/>
+                    <text x="170" y="110" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">TCP 2: style.css (Separate Handshake)</text>
+                    <rect x="30" y="129" width="280" height="26" rx="4" fill="#f39c12"/>
+                    <text x="170" y="147" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">TCP 3: script.js (Separate Handshake)</text>
+
+                    <rect x="370" y="10" width="320" height="170" rx="8" fill="#ffffff" stroke="#3498db" stroke-width="2"/>
+                    <text x="530" y="35" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50" text-anchor="middle">HTTP/2 (Single TCP Multiplexed)</text>
+                    <rect x="390" y="65" width="280" height="75" rx="6" fill="#eaf2f8" stroke="#3498db" stroke-width="1.5"/>
+                    <rect x="402" y="78" width="75" height="48" rx="4" fill="#2980b9"/>
+                    <text x="439" y="106" font-family="Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">HTML Frame</text>
+                    <rect x="492" y="78" width="75" height="48" rx="4" fill="#27ae60"/>
+                    <text x="529" y="106" font-family="Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">CSS Frame</text>
+                    <rect x="582" y="78" width="75" height="48" rx="4" fill="#8e44ad"/>
+                    <text x="619" y="106" font-family="Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">JS Frame</text>
+                    <text x="530" y="160" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Interleaved Binary Streams + HPACK</text>
+                </svg>
+                <p class="diagram-caption"><em>Figure 1: Architectural comparison between HTTP/1.1 multi-socket sequential loading and HTTP/2 single-connection binary multiplexing.</em></p>
+            </div>
+
+            <h3>Key Architectural Mechanisms in HTTP/2</h3>
+            <ul>
+                <li><strong>Binary Framing Layer:</strong> Splits every HTTP message into compact binary <code>HEADERS</code> and <code>DATA</code> frames tagged with a 31-bit Stream Identifier.</li>
+                <li><strong>HPACK Header Compression (RFC 7541):</strong> Uses static and dynamic lookup tables plus Huffman encoding to eliminate redundant ASCII header transmission on every request.</li>
+                <li><strong>Stream Prioritization:</strong> Allows browsers to signal which critical render-blocking resources (such as CSS and above-the-fold HTML) should receive bandwidth first.</li>
+            </ul>
+
+            <h3>Technical Comparison: HTTP/1.1 vs. HTTP/2</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>HTTP/1.1 (1997)</th>
+                            <th>HTTP/2 (2015)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Wire Format</strong></td>
+                            <td>Human-readable plain text</td>
+                            <td>Binary framing layer (Frames &amp; Streams)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multiplexing</strong></td>
+                            <td>No (1 active request per TCP socket)</td>
+                            <td>Yes (Multiple concurrent streams over 1 TCP socket)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Header Compression</strong></td>
+                            <td>None (Redundant headers resent every request)</td>
+                            <td>HPACK static/dynamic lookup tables</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stream Prioritization</strong></td>
+                            <td>Not supported</td>
+                            <td>Dependency tree &amp; weight assignment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer>
+        <p>Note: This is a class project for IT 3203 by Myles Fears. Visit the <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener">KSU IT 3203 Class Website</a>.</p>
+    </footer>
+</body>
+</html>
